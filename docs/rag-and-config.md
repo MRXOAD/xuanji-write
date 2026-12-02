@@ -32,7 +32,7 @@ RERANK_MODEL=jina-reranker-v3
 RERANK_API_KEY=your_rerank_api_key
 
 LLM_PROVIDER=openai_compatible
-LLM_BASE_URL=https://api.mrxoad.uk/api/deepseek
+LLM_BASE_URL=https://api.example.com/api/deepseek
 LLM_CHAT_MODEL=deepseek-chat
 LLM_REASONING_MODEL=deepseek-reasoner
 DEEPSEEK_API_KEY=your_deepseek_api_key

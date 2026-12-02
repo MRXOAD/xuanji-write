@@ -37,7 +37,7 @@ LLM_API_KEY=your_api_key
 
 ```bash
 LLM_PROVIDER=openai_compatible
-LLM_BASE_URL=https://api.mrxoad.uk/api/deepseek
+LLM_BASE_URL=https://api.example.com/api/deepseek
 LLM_CHAT_MODEL=deepseek-chat
 LLM_REASONING_MODEL=deepseek-reasoner
 DEEPSEEK_API_KEY=your_deepseek_api_key
@@ -56,11 +56,11 @@ DEEPSEEK_API_KEY=your_deepseek_api_key
 
 当前兼容的网关根路径有：
 
-- `https://api.mrxoad.uk/api/openrouter`
-- `https://api.mrxoad.uk/api/deepseek`
-- `https://api.mrxoad.uk/api/siliconflow`
-- `https://api.mrxoad.uk/api/volcengine`
-- `https://api.mrxoad.uk/api/dashscope`
+- `https://api.example.com/api/openrouter`
+- `https://api.example.com/api/deepseek`
+- `https://api.example.com/api/siliconflow`
+- `https://api.example.com/api/volcengine`
+- `https://api.example.com/api/dashscope`
 
 兼容说明：
 

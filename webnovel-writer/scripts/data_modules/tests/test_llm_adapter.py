@@ -64,20 +64,20 @@ def test_chat_completions_url_variants():
     assert _chat_completions_url("https://example.com/v1") == "https://example.com/v1/chat/completions"
     assert _chat_completions_url("https://example.com/v1/chat/completions") == "https://example.com/v1/chat/completions"
     assert (
-        _chat_completions_url("https://api.mrxoad.uk/api/deepseek")
-        == "https://api.mrxoad.uk/api/deepseek/chat/completions"
+        _chat_completions_url("https://api.example.com/api/deepseek")
+        == "https://api.example.com/api/deepseek/chat/completions"
     )
     assert (
-        _chat_completions_url("https://api.mrxoad.uk/api/siliconflow")
-        == "https://api.mrxoad.uk/api/siliconflow/chat/completions"
+        _chat_completions_url("https://api.example.com/api/siliconflow")
+        == "https://api.example.com/api/siliconflow/chat/completions"
     )
     assert (
-        _chat_completions_url("https://api.mrxoad.uk/api/openrouter")
-        == "https://api.mrxoad.uk/api/openrouter/v1/chat/completions"
+        _chat_completions_url("https://api.example.com/api/openrouter")
+        == "https://api.example.com/api/openrouter/v1/chat/completions"
     )
     assert (
-        _chat_completions_url("https://api.mrxoad.uk/api/dashscope")
-        == "https://api.mrxoad.uk/api/dashscope/v1/chat/completions"
+        _chat_completions_url("https://api.example.com/api/dashscope")
+        == "https://api.example.com/api/dashscope/v1/chat/completions"
     )
 
 
@@ -87,7 +87,7 @@ def test_build_llm_routes_prefers_official_deepseek_before_configured_gateway():
     from llm_adapter import _build_llm_routes
 
     cfg = SimpleNamespace(
-        llm_base_url="https://api.mrxoad.uk/api/deepseek",
+        llm_base_url="https://api.example.com/api/deepseek",
         llm_api_key="generic-key",
         llm_gateway_token="gw-token",
         deepseek_official_base_url="https://api.deepseek.com",
@@ -97,7 +97,7 @@ def test_build_llm_routes_prefers_official_deepseek_before_configured_gateway():
     routes = _build_llm_routes(cfg, "deepseek-chat")
     assert [route["name"] for route in routes] == ["deepseek_official", "configured"]
     assert routes[0]["base_url"] == "https://api.deepseek.com"
-    assert routes[1]["base_url"] == "https://api.mrxoad.uk/api/deepseek"
+    assert routes[1]["base_url"] == "https://api.example.com/api/deepseek"
 
 
 def test_build_llm_routes_skips_gateway_route_without_token():
@@ -107,7 +107,7 @@ def test_build_llm_routes_skips_gateway_route_without_token():
 
     cfg = SimpleNamespace(
         llm_provider="openai_compatible",
-        llm_base_url="https://api.mrxoad.uk/api/deepseek",
+        llm_base_url="https://api.example.com/api/deepseek",
         llm_chat_model="deepseekv4flash",
         llm_reasoning_model="deepseekv4flash",
         llm_api_key="",
@@ -115,7 +115,7 @@ def test_build_llm_routes_skips_gateway_route_without_token():
         deepseek_official_base_url="https://api.deepseek.com",
         deepseek_official_api_key="",
         llm_timeout=180,
-        deepseek_base_url="https://api.mrxoad.uk/api/deepseek",
+        deepseek_base_url="https://api.example.com/api/deepseek",
         deepseek_model="deepseekv4flash",
     )
 
@@ -131,7 +131,7 @@ def test_call_llm_falls_back_to_configured_route_after_official_failure(monkeypa
 
     cfg = SimpleNamespace(
         llm_provider="openai_compatible",
-        llm_base_url="https://api.mrxoad.uk/api/deepseek",
+        llm_base_url="https://api.example.com/api/deepseek",
         llm_api_key="generic-key",
         llm_gateway_token="gw-token",
         deepseek_official_base_url="https://api.deepseek.com",
@@ -185,7 +185,7 @@ def test_call_llm_falls_back_to_configured_route_after_official_failure(monkeypa
     assert calls[0]["url"] == "https://api.deepseek.com/v1/chat/completions"
     assert calls[0]["authorization"] == "Bearer official-key"
     assert calls[0]["gateway"] is None
-    assert calls[1]["url"] == "https://api.mrxoad.uk/api/deepseek/chat/completions"
+    assert calls[1]["url"] == "https://api.example.com/api/deepseek/chat/completions"
     assert calls[1]["authorization"] == "Bearer generic-key"
     assert calls[1]["gateway"] == "gw-token"
 
