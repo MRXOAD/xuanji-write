@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>角色提及图 · 玄玑写作</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192e32;--dim:#51686a;--line:#d9e0da;--paper:#fffefa;--teal:#116657;
+  --serif:Georgia,"Songti SC","Noto Serif CJK SC",serif}
+body{margin:0;background:#f4f3eb;color:var(--ink);font:15px/1.6 system-ui,sans-serif}
+main{max-width:1220px;margin:auto;padding:28px 4vw}
+header,.top,.key,.brand,.summary{display:flex;align-items:center;gap:14px}
+header,.top{justify-content:space-between}
+header{background:#143537;color:#fffdf2;padding:26px 32px;border-radius:16px}
+.brand{font-size:13px;letter-spacing:.16em;color:#bbd9cb;gap:10px}
+.seal{background:#be5536;color:white;padding:1px 5px;border-radius:4px;font:700 19px/1.4 var(--serif)}
+h1,h2,p{margin:0}
+h1{font:700 36px/1.4 var(--serif);letter-spacing:.06em;margin-top:6px}
+.summary{flex-wrap:wrap;justify-content:end;font-size:14px;color:#c9d9d3}
+.summary span{padding-left:18px;border-left:1px solid #4c6866}
+.summary b{font:32px var(--serif);color:#f7ddac;margin-right:6px}
+#book{max-width:260px;overflow-wrap:anywhere}
+.top{margin:24px 0 12px;flex-wrap:wrap}
+.key{font-size:13px;color:var(--dim);gap:5px}
+.key i{width:20px;height:14px;border-radius:3px}
+input{font:inherit;border:1px solid #bdccc5;border-radius:7px;padding:6px 12px;background:var(--paper);width:185px}
+input:focus,button:focus-visible{outline:3px solid #bd4e26;outline-offset:1px}
+section{display:grid;grid-template-columns:minmax(0,1fr) 29%;gap:18px;align-items:start}
+.sheet,aside{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px}
+.sheet{overflow:auto;max-height:68vh}
+table{width:100%;border-spacing:6px 5px;white-space:nowrap;text-align:center;font-variant-numeric:tabular-nums}
+th{font-weight:500}
+thead th{position:sticky;top:-12px;background:var(--paper);color:var(--dim);font-size:13px;padding:6px;z-index:2}
+th:first-child{position:sticky;left:-12px;text-align:left;background:var(--paper);padding:0 10px;z-index:1}
+thead th:first-child{z-index:3}
+td{padding:0}
+button,.zero{display:block;border-radius:6px;font:600 15px/39px system-ui;width:100%;min-width:62px;text-align:center}
+button{border:none;cursor:pointer}
+button:hover{box-shadow:inset 0 0 0 2px #152e30}
+button[aria-pressed=true]{outline:2px solid #c4502d;outline-offset:1px}
+.zero{color:#859991;background:#f0f2ed}
+.c1{background:#d5e9da;color:#1c473d}
+.c2{background:#91c9ae;color:#113c33}
+.c3{background:#337e71;color:white}
+.c4{background:#105047;color:white}
+.total{font-weight:650;color:var(--teal)}
+.gap{font-size:13px;color:#8e472e}
+aside{position:sticky;top:12px;padding:22px;overflow-wrap:anywhere;box-shadow:0 5px 16px #263f3708}
+aside small{color:#995235;letter-spacing:.1em;font-weight:bold}
+h2{font:700 26px/1.5 var(--serif);margin:9px 0 4px}
+#meta{color:var(--teal);font-weight:500}
+#excerpt{font:17px/1.9 var(--serif);margin:15px 0;white-space:pre-line}
+mark{background:#ffdea0;color:inherit}
+#source{border-top:1px solid var(--line);padding-top:12px}
+footer,#source,#empty{font-size:13px;color:var(--dim)}
+footer{margin:16px 0}
+#empty{padding:16px}
+@media(max-width:850px){
+  main{padding:16px}header{display:block;padding:18px}h1{font-size:29px}
+  .summary{justify-content:start;margin-top:12px;gap:10px}
+  .summary span{padding-left:10px}.summary b{font-size:23px}
+  #book{max-width:100%}section{grid-template-columns:100%}.sheet{max-height:49vh;padding:6px}
+  th:first-child{left:-6px}thead th{top:-6px}aside{position:static;padding:18px}
+  .top{margin-top:14px;gap:10px}input{width:100%}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><div class="brand"><span class="seal">玄</span> XUANJI WRITE</div><h1>角色提及图</h1></div>
+  <div class="summary"><strong id="book"></strong><span><b id="chapters"></b>章</span><span><b id="names"></b>人</span><span><b id="mentions"></b>次提及</span></div>
+</header>
+<div class="top">
+  <input id="filter" aria-label="筛选角色" placeholder="输入人名筛选" type="search">
+  <div class="key">提及少 <i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i> 多　·　点数字看原文</div>
+</div>
+<section>
+  <div class="sheet">
+    <table aria-label="各章姓名提及次数"><thead><tr id="head"></tr></thead><tbody id="grid"></tbody></table>
+    <p id="empty" hidden>没找到这个名字，请换一个试试。</p>
+  </div>
+  <aside aria-live="polite">
+    <small>本章首次提及</small>
+    <h2 id="who"></h2><p id="meta"></p><p id="excerpt"></p><p id="source"></p>
+  </aside>
+</section>
+<footer>按姓名原文匹配，含标题、对话和回忆。提及不一定代表人物在场。间隔按已收录的章节计算。<br>此报告含书稿摘录，仅在本地打开即可使用。</footer>
+<noscript>请在浏览器中启用 JavaScript 查看图表。</noscript>
+</main>
+<script type="application/json" id="data">__CAST_DATA__</script>
+<script>
+const el = id => document.getElementById(id);
+const {book, chapters, rows} = JSON.parse(el("data").textContent);
+const sum = row => Object.values(row.hits).reduce((total, hit) => total + hit.count, 0);
+el("book").textContent = book;
+el("chapters").textContent = chapters.length;
+el("names").textContent = rows.length;
+el("mentions").textContent = rows.reduce((total, row) => total + sum(row), 0);
+
+function append(parent, tag, text, classes = "") {
+  const child = document.createElement(tag);
+  child.textContent = text;
+  child.className = classes;
+  parent.append(child);
+  return child;
+}
+function select(button, row, chapter, hit) {
+  const previous = document.querySelector('[aria-pressed="true"]');
+  if (previous) previous.setAttribute("aria-pressed", "false");
+  button.setAttribute("aria-pressed", "true");
+  el("who").textContent = row.name;
+  el("meta").textContent = "第 " + chapter.number + " 章　·　共 " + hit.count + " 次";
+  el("excerpt").textContent = hit.before;
+  append(el("excerpt"), "mark", row.name);
+  el("excerpt").append(hit.after);
+  el("source").textContent = chapter.path + "　·　第 " + hit.line + " 行";
+}
+for (const label of ["角色", ...chapters.map(c => "第 " + c.number + " 章"), "合计", "最近提及", "已隔"]) {
+  append(el("head"), "th", label).scope = "col";
+}
+for (const row of rows) {
+  const tr = append(el("grid"), "tr", "");
+  append(tr, "th", row.name).scope = "row";
+  let last = -1;
+  chapters.forEach((chapter, i) => {
+    const hit = row.hits[chapter.number];
+    const cell = append(tr, "td", "");
+    if (!hit) {
+      append(cell, "span", "–", "zero");
+      return;
+    }
+    last = i;
+    const level = hit.count < 3 ? 1 : hit.count < 6 ? 2 : hit.count < 12 ? 3 : 4;
+    const button = append(cell, "button", hit.count, "c" + level);
+    button.setAttribute("aria-label", row.name + " 第 " + chapter.number + " 章，提及 " + hit.count + " 次");
+    button.setAttribute("aria-pressed", "false");
+    button.onclick = () => select(button, row, chapter, hit);
+  });
+  append(tr, "td", sum(row), "total");
+  append(tr, "td", last < 0 ? "未提及" : "第 " + chapters[last].number + " 章");
+  append(tr, "td", last < 0 ? "–" : (chapters.length - last - 1) + " 章", "gap");
+}
+function filterRows() {
+  const query = el("filter").value.trim();
+  let visible = 0;
+  for (const row of el("grid").rows) {
+    row.hidden = !row.cells[0].textContent.includes(query);
+    if (!row.hidden) visible++;
+  }
+  el("empty").hidden = visible > 0;
+  const first = el("grid").querySelector("tr:not([hidden]) button");
+  document.querySelector("aside").hidden = !first;
+  if (first) first.click();
+}
+el("filter").oninput = filterRows;
+filterRows();
+</script>
+</body>
+</html>
