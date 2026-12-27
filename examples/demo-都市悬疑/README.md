@@ -18,12 +18,15 @@
 
 ## 用法
 
+在仓库根目录执行这条命令，无需安装依赖或配置模型。
+
 ```bash
-cp -r examples/demo-都市悬疑 ~/Projects/.../books/我的悬疑
-cd ~/Projects/.../books/我的悬疑
-# 改 设定集/角色约束.md 换成自己的人物
-python webnovel-writer/scripts/webnovel.py llm draft --chapter 1
+python3 webnovel-writer/scripts/cast_map.py --project-root examples/demo-都市悬疑
 ```
+
+双击生成的 `cast-map.html`，筛选“林栀”，点击第 3 章的数字就能看到摘录和行号。再次生成时用 `--output cast-map-2.html` 指定新文件名。
+
+示例已有前三章。要继续写，请先复制一份书稿，补好第 4 章细纲，再按[续写步骤](../../README.md#用模型续写示例)从仓库根目录运行命令。
 
 ## 文件清单
 

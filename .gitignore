@@ -15,6 +15,7 @@ htmlcov/
 venv/
 
 # Local runtime data
+cast-map*.html
 .webnovel/
 # Examples 保留初始 state.json + 设定/大纲/正文示例,其他 runtime 排除
 !examples/*/.webnovel/

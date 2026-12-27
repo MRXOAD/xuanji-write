@@ -11,41 +11,53 @@
 [![CI](https://github.com/MRXOAD/xuanji-write/actions/workflows/ci.yml/badge.svg)](https://github.com/MRXOAD/xuanji-write/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/MRXOAD/xuanji-write?label=Release)](https://github.com/MRXOAD/xuanji-write/releases)
 
-中文长篇网文 LLM 续写框架。单章 28 秒，deepseek-chat 单章 $0.003-$0.01。
+**玄玑写作**帮你续写中文长篇小说，也帮你回查已经写过的章节。你可以按人物找原文，接入模型后还可以按章纲起草、核对人物设定和追踪伏笔。
 
-![dashboard](docs/img/dashboard-react-full.png)
+## 先用自己的电脑查一次人物
 
-## 这工具解决什么
+林栀第一次在哪一章被提到？王婶上次被提到之后，又写了几章？点图里的数字，就能看到这一章首次提及她的摘录、文件名和行号。
 
-写长篇 LLM 容易忘:第 30 章死了的人第 143 章又出现,主角名字被改成同姓变体,题材是民俗悬疑写着写着冒出"丹田"。这框架在 11 个地方堵这种漂移,每章生成完自动跑正则审查 + LLM fact-check,出错就重写一次。
+![都市悬疑示例的角色提及图，七名角色在三章中的提及次数和原文摘录](docs/img/cast-map.png)
 
-## 一分钟跑通 demo
+有 Python 3.10 或更高版本即可。下载仓库后，这一步可以断网运行，无需安装依赖或提供 API 密钥。
 
 ```bash
 git clone https://github.com/MRXOAD/xuanji-write.git
 cd xuanji-write
-pip install -r requirements.txt
-
-# 复制 demo 起步
-cp -r examples/demo-都市悬疑 ~/my-novel
-cd ~/my-novel
-
-# 配 .env(写正文最少这 3 行)
-cat > .env <<EOF
-LLM_BASE_URL=https://api.deepseek.com
-LLM_CHAT_MODEL=deepseek-chat
-DEEPSEEK_API_KEY=sk-xxx
-EOF
-
-# 写第 1 章(demo 自带前 3 章细纲 + 实跑正文)
-python webnovel-writer/scripts/webnovel.py llm draft --chapter 4
-
-# 实时面板看进度
-streamlit run webnovel-writer/dashboard_vibe.py -- --project-root .
-# 浏览器开 http://localhost:8866
+python3 webnovel-writer/scripts/cast_map.py --project-root examples/demo-都市悬疑
 ```
 
-或者用 Docker 一键起 fastapi + streamlit:
+双击当前目录下的 `cast-map.html`，输入人名筛选。示例含 3 章、7 个名字。试着找“林栀”，点击第 3 章的数字，再对照[示例书稿](examples/demo-都市悬疑)。
+
+### 换成自己的书稿
+
+把章节放在书稿的 `正文/` 下，支持 `第0001章.md` 或 `第1卷/第001章-标题.md`。默认从 `设定集/角色语料白名单.md` 逐行读取姓名，也可以直接指定名单。
+
+```bash
+python3 webnovel-writer/scripts/cast_map.py --project-root ~/my-novel --names "林栀,王婶" --output cast-map-my-novel.html
+```
+
+- 按姓名原文计数，标题、对话和回忆都算。别名分别统计，提及次数不能判断人物是否在场。
+- “已隔”只计算最近提及后已收录的章节。发现重复章号时会列出文件，方便你核对。
+- **报告含书稿摘录**，请在本地保管。脚本不会覆盖已有文件，再次生成时请用 `--output` 换一个文件名。
+
+## 用模型续写示例
+
+在仓库根目录执行，先确认 `~/my-novel` 这个目录还不存在。示例已有前三章正文和细纲。
+
+```bash
+python3 -m pip install -r requirements.txt
+cp -R examples/demo-都市悬疑 ~/my-novel
+```
+
+按下方的[模型配置](#配-llm)填写书稿目录里的 `.env`，在 `~/my-novel/大纲/` 补好第 4 章细纲。仍从仓库根目录检查配置，再决定是否调用模型生成正文。模型服务可能收费。
+
+```bash
+python3 webnovel-writer/scripts/webnovel.py --project-root ~/my-novel llm env-check
+python3 webnovel-writer/scripts/webnovel.py --project-root ~/my-novel llm draft --chapter 4
+```
+
+也可以用 Docker 启动 FastAPI 和 Streamlit。
 
 ```bash
 cp .env.docker.example .env  # 填 DEEPSEEK_API_KEY
@@ -61,7 +73,7 @@ docker-compose up
 | 单章成本 | $0.003 - $0.01 |
 | 全本审查 | 0.3 秒/章 × 7 类正则 |
 | 一次 batch 69 章失败 | 2 章(都是 API 断流,重跑成功) |
-| 单元测试 | 225 个,GitHub Actions Python 3.10 / 3.12 矩阵 |
+| 单元测试 | [GitHub Actions](https://github.com/MRXOAD/xuanji-write/actions/workflows/ci.yml) 验证 Python 3.10 / 3.12 |
 
 ## 11 层一致性堵漏
 
@@ -104,6 +116,8 @@ MONITORING_API_KEY=sk-xxx
 不配 `MONITORING_*` 自动 fallback 到 writing API。支持网关回退、ModelScope embedding、Jina rerank,详见 [`docs/codex-llm.md`](docs/codex-llm.md)。
 
 ## 实时面板
+
+![写作进度面板](docs/img/dashboard-react-full.png)
 
 两套面板,任选:
 
