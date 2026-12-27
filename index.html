@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>玄玑写作 · 角色提及图｜上次写到这个人，在哪一章？</title>
+<meta name="description" content="在三章都市悬疑小说中试查人物。点章节数字，看原文摘录、行号和间隔。用自己的书稿时，可在本地离线生成整本书的角色提及图。">
+<link rel="canonical" href="https://mrxoad.github.io/xuanji-write/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="上次写到这个人，在哪一章？ · 玄玑写作">
+<meta property="og:description" content="点一个数字，翻回小说里的那一行。用三章都市悬疑小说试试角色提及图。">
+<meta property="og:url" content="https://mrxoad.github.io/xuanji-write/">
+<meta property="og:image" content="https://mrxoad.github.io/xuanji-write/cover.png">
+<meta property="og:image:alt" content="玄玑写作角色提及图示例，王婶在第 1 章被提到 2 次。">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ink:#153c36;--light:#536963;--rule:#d3dcd3;--paper:#fffcf4;--red:#b34024;--serif:Georgia,"Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif}
+body{margin:0;background:#f6f4eb;color:var(--ink);font:15px/1.6 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.24em} a:hover{color:var(--red)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #c45634;outline-offset:3px}
+main,nav,footer{width:min(1120px,92%);margin:auto}nav,footer,.tools,.links,.brand,.stats,.line,.quick,.legend,.actions{display:flex;align-items:center}
+nav,footer,.tools,.line,.actions{justify-content:space-between}
+nav{padding:20px 0;border-bottom:1px solid var(--rule)}
+.brand{gap:10px;font:700 21px var(--serif);letter-spacing:.06em}
+.seal{background:var(--red);border-radius:6px;color:white;font:700 23px/34px var(--serif);text-align:center;width:34px}
+.links{gap:24px;font-size:14px}.links a{text-decoration:none}
+.cta{background:var(--ink);padding:9px 17px;border-radius:8px;color:white;font-size:14px;text-decoration:none;font-weight:600;white-space:nowrap}
+.cta:hover{background:#23594d;color:white}
+.intro{padding:34px 0 24px}
+h1,h2,p{margin:0}h1{text-wrap:balance;font:700 clamp(30px,4.3vw,50px)/1.32 var(--serif);letter-spacing:.02em}
+h1 em{font-style:normal;color:var(--red)}
+.intro p{margin-top:10px;color:var(--light);font-size:16px}
+.tools{padding:5px 0 13px;gap:10px;flex-wrap:wrap}
+.stats{font-size:14px;gap:12px}.stats strong{font-size:16px}.stats small{color:var(--light);font-size:14px}
+input,button{color:inherit;font:inherit}button{cursor:pointer}
+input{background:var(--paper);border:1px solid #afc0b7;padding:8px 13px;width:180px;border-radius:7px;font-size:14px}
+.quick{gap:8px}.quick button{color:#205347;background:none;border:1px solid #b4c5b8;padding:6px 14px;border-radius:20px;font-size:14px}
+.quick button:hover,.quick button[aria-pressed=true]{background:#d8e8db;border-color:#7ba992}
+.grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(295px,1fr);gap:19px;align-items:start}
+.map,article{border:1px solid var(--rule);border-radius:13px;background:var(--paper)}
+.map{padding:12px 13px 11px;overflow:auto}
+table{border-spacing:6px 5px;width:100%;text-align:center;font-variant-numeric:tabular-nums}
+th{font-weight:600;white-space:nowrap}thead th{font-size:13px;color:var(--light);font-weight:500;padding:0 0 4px}
+th:first-child{text-align:left;padding:0 7px}td{padding:0}
+td button,.zero{font-weight:600;display:block;width:100%;border:none;border-radius:6px;line-height:36px;padding:0}
+.c0{background:#edf0e9;color:#7b8a80}.c1{background:#d5e9d9;color:#164438}
+.c2{background:#92c9ae;color:#113c33}.c3{background:#367f71;color:white}.c4{background:#125348;color:white}
+td button:hover{box-shadow:inset 0 0 0 2px #153c36}
+td button[aria-pressed=true]{outline:2px solid var(--red);outline-offset:1px}
+tr.active th{color:var(--red)}
+.total{font-weight:650}.gap{font-size:14px;color:var(--light)}
+#empty{margin:22px 6px}.legend{font-size:12px;color:var(--light);gap:4px;margin:11px 7px 3px}
+.legend i{width:18px;height:11px;border-radius:2px}.legend span{margin-left:auto}
+article{background:#133e37;color:#fffcf2;padding:24px 25px;box-shadow:0 8px 20px #153c3609}
+.line{color:#c1dcd0;font-size:13px;gap:8px}.line span:first-child{letter-spacing:.12em}
+h2{font:700 26px/1.5 var(--serif);margin:14px 0 6px}#count{font-size:14px;color:#c8e1d5}
+#quote{text-wrap:balance;font:19px/1.85 var(--serif);margin:18px 0 22px}
+#quote span,mark{white-space:nowrap}
+mark{background:#ffe0a6;color:#193c35;padding:1px 2px}
+#source{display:inline-block;color:#ffdfa2;font-size:14px}
+#source:hover{color:white}#since{border-top:1px solid #42685e;font-size:14px;color:#dfebe4;margin-top:20px;padding-top:14px}
+.note{font-size:13px;color:var(--light);margin-top:13px}
+.actions{gap:16px;padding:22px 0;border-top:1px solid var(--rule);margin-top:24px}.actions strong{font:700 21px var(--serif)}
+.actions p{font-size:14px;color:var(--light);margin-top:6px}
+footer{font-size:13px;gap:14px;flex-wrap:wrap;color:var(--light);padding:15px 0 30px}
+@media(max-width:930px){
+ .grid{grid-template-columns:1fr}article{padding:17px 20px}#quote{margin:10px 0;font-size:18px}
+ h2{font-size:22px;margin:6px 0}#since{margin-top:12px;padding-top:10px}
+}
+@media(max-width:650px){
+ nav{padding:14px 0}.brand{font-size:18px;gap:7px}.seal{width:29px;font:700 20px/29px var(--serif)}
+ .links{gap:9px;font-size:13px}.links a:first-child{display:none}.cta{padding:8px 12px;font-size:13px}
+ .intro{padding:22px 0 14px}h1{font-size:clamp(25px,6vw,32px)}.intro p{font-size:14px;margin-top:6px}
+ .stats{gap:7px}.stats small{font-size:13px}.stats strong{font-size:15px}
+ .tools{gap:12px;padding-bottom:10px}.quick{width:100%}input{flex:1;min-width:0;width:auto;font-size:16px;padding:5px 10px}
+ .quick button{padding:6px 12px}.map{padding:6px 3px}.grid{gap:12px}
+ table{border-spacing:4px;font-size:14px}th:first-child{padding:0 3px}
+ thead th,.gap{font-size:12px}td button,.zero{line-height:34px}th:last-child{white-space:normal}
+ .legend{margin:6px;font-size:11px}.legend i{width:13px}
+ .line{font-size:12px}.actions{display:block}.actions .cta{display:inline-block;margin-top:14px}
+ footer{padding-top:3px;gap:6px}.note{font-size:12px}
+}
+@media(max-width:365px){h1{font-size:21px}.intro p{font-size:13px}.quick button{padding:6px 9px}}
+</style>
+</head>
+<body>
+<nav aria-label="网站导航">
+  <div class="brand"><span class="seal" aria-hidden="true">玄</span>玄玑写作</div>
+  <div class="links"><a href="#local">换成我的书稿</a><a class="cta" href="https://github.com/MRXOAD/xuanji-write">在 GitHub 查看 ↗</a></div>
+</nav>
+<main>
+  <div class="intro">
+    <h1><em>王婶</em>上次在哪一章被提到？</h1>
+    <p>点图里的数字，翻到这一章第一次提及人物的那一行。</p>
+  </div>
+  <div class="tools">
+    <div class="stats"><strong>角色提及图</strong><small>都市悬疑示例 · <span id="totals"></span></small></div>
+    <div class="quick"><input type="search" id="filter" aria-label="筛选角色" placeholder="输入人名筛选" autocomplete="off"><button type="button" data-name="王婶">王婶</button><button type="button" data-name="林栀">林栀</button></div>
+  </div>
+  <div class="grid">
+    <div class="map">
+      <table aria-label="角色在各章的姓名提及次数"><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody></table>
+      <p id="empty" hidden>示例里没有这个名字。<button id="reset">显示全部</button></p>
+      <div class="legend">少 <i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i> 多 <span>已隔 = 最近提及后写过的章节数</span></div>
+    </div>
+    <article id="result" aria-live="polite" aria-atomic="true">
+      <div class="line"><span>本章首次提及</span><span id="number"></span></div>
+      <h2 id="chapter"></h2>
+      <p id="count"></p><p id="quote"></p>
+      <a id="source" target="_blank" rel="noopener noreferrer"></a>
+      <p id="since"></p>
+    </article>
+  </div>
+  <p class="note">按姓名逐字匹配，标题、对话和回忆都算。提及不一定代表人物在场。别名分开统计，间隔只计入收录的章节。</p>
+  <div class="actions" id="local">
+    <div><strong>用自己的书稿查一遍</strong><p>本页只展示公开示例。下载项目后，用 Python 3.10+ 在电脑上离线生成报告，无需上传书稿或配置模型。</p></div>
+    <a class="cta" href="https://github.com/MRXOAD/xuanji-write#先用自己的电脑查一次人物">查看本地用法 →</a>
+  </div>
+  <noscript>启用 JavaScript 即可试查示例。也可以直接打开 GitHub 查看图文用法。</noscript>
+</main>
+<footer><span>玄玑写作 · <a href="https://github.com/MRXOAD/xuanji-write/blob/e7ad7367b27a9353156c984de486d76a8eec1d1a/LICENSE">GPL v3</a> · 基于 <a href="https://github.com/lingfengQAQ/webnovel-writer">webnovel-writer</a></span><a href="https://github.com/MRXOAD/xuanji-write">觉得有用？在 GitHub 点 Star 收藏 ☆</a></footer>
+<script id="data" type="application/json">{"book": "demo-都市悬疑", "chapters": [{"number": 1, "path": "正文/第0001章-末班车.md"}, {"number": 2, "path": "正文/第0002章-旧案旧人.md"}, {"number": 3, "path": "正文/第0003章-林栀的电台.md"}], "rows": [{"name": "陈晓白", "hits": {"1": {"count": 22, "line": 5, "before": "", "after": "把车停在槐安里西门的路边，手机屏幕上订单信息还亮着——乘客从南桥地铁站上车，目的地是城东的翡翠湾小区。他看了眼后视镜，乘客还没出来。"}, "2": {"count": 23, "line": 5, "before": "", "after": "站在办案室门口，手插在兜里，摸到昨晚那支口红的金属外壳。走廊尽头的窗户开着，初秋的风吹进来，带着路边法桐叶子的涩味。他来过这里无数次，但今天是五年来第一次——以…"}, "3": {"count": 17, "line": 3, "before": "晚上十点四十分，", "after": "把车停在槐安里西门对面的临时停车位上，没熄火。今晚的订单少，跑了两小时才接了四单，流水还不到一百块。"}}}, {"name": "林栀", "hits": {"3": {"count": 17, "line": 7, "before": "", "after": "的声音从喇叭里传出来，比昨晚在车里听到时更清晰一些。她说话不快，带着一种恰到好处的停顿感，像在跟每个听众单独聊天。"}}}, {"name": "周鸣", "hits": {"1": {"count": 4, "line": 151, "before": "", "after": "笑了笑，语气很随意，像是刚下班在等电梯。"}, "2": {"count": 2, "line": 105, "before": "陈晓白没看清脸，但那身白大褂的领口露了一截——白色，带一条细蓝边，和昨晚", "after": "站在12楼走廊里穿的那件一模一样。"}, "3": {"count": 2, "line": 137, "before": "那个声音他认识——十二楼的邻居，社区医院的", "after": "医生。"}}}, {"name": "李建国", "hits": {"1": {"count": 10, "line": 79, "before": "“", "after": "，我这有情况。”陈晓白的声音很平静，但语速比平时快，“刚才接了一个单，女乘客在南桥附近的巷子中途下车，GPS位置是槐安里西门向西三百米那条无名巷。她下车二十三分…"}, "2": {"count": 13, "line": 7, "before": "门从里面推开，", "after": "探出半个身子。"}, "3": {"count": 11, "line": 49, "before": "他拿起手机，翻到通讯录里一个号码——", "after": "。但手指悬在屏幕上方没按下去。"}}}, {"name": "徐青", "hits": {"2": {"count": 5, "line": 41, "before": "“", "after": "？你来一趟办案室，带林雪案的物证袋。”他顿了顿，“对，就是五年前那个。”"}}}, {"name": "王婶", "hits": {"1": {"count": 2, "line": 163, "before": "楼下便利店的门铃响了，是", "after": "在锁门。"}}}, {"name": "林雪", "hits": {"1": {"count": 3, "line": 63, "before": "五年前，", "after": "失踪案的物证里有一支口红。同款色号，同款定制刻字，只是物证照片里的那支刻的是“L.X.”。"}, "2": {"count": 6, "line": 31, "before": "“五年前", "after": "案的物证袋里，有一支同款口红。”陈晓白说，“底部刻的是‘L. 雪’，没有年份。”"}, "3": {"count": 6, "line": 43, "before": "", "after": "失踪案的卷宗里，家属一栏写的是父母，妹妹的信息只出现在附页里，当年他没跟家属直接接触过——那部分工作由另一组人负责。"}}}]}</script>
+<script>
+const byId = id => document.getElementById(id);
+const {chapters, rows} = JSON.parse(byId("data").textContent);
+const total = row => Object.values(row.hits).reduce((n,h) => n+h.count,0);
+const shortcuts = [...document.querySelectorAll("[data-name]")];
+byId("totals").textContent = chapters.length+" 章 · "+rows.length+" 人 · "+rows.reduce((n,r)=>n+total(r),0)+" 次";
+function add(parent,tag,text,cls=""){
+  const el=document.createElement(tag);
+  el.textContent=text;
+  el.className=cls;
+  parent.append(el);
+  return el;
+}
+function select(btn,row,c,hit,last,scroll){
+  const old=byId("rows").querySelector('[aria-pressed="true"]');
+  if(old){
+    old.setAttribute("aria-pressed","false");
+    old.closest("tr").classList.remove("active");
+  }
+  btn.setAttribute("aria-pressed","true");
+  btn.closest("tr").classList.add("active");
+  shortcuts.forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.name===row.name)));
+  document.querySelector("h1 em").textContent=row.name;
+  const title=c.path.split("-").slice(1).join("-").replace(/\.md$/,"");
+  byId("number").textContent="第 "+c.number+" 章 · 第 "+hit.line+" 行";
+  byId("chapter").textContent=title;
+  byId("count").textContent=row.name+" · 本章提及 "+hit.count+" 次";
+  const firstClause=hit.before.match(/^.{1,12}，/u)?.[0]||"";
+  byId("quote").textContent="";
+  if(firstClause)add(byId("quote"),"span",firstClause);
+  byId("quote").append(hit.before.slice(firstClause.length));
+  add(byId("quote"),"mark",row.name);
+  byId("quote").append(hit.after);
+  byId("source").textContent="查看第 "+hit.line+" 行原文 ↗";
+  byId("source").href="https://github.com/MRXOAD/xuanji-write/blob/e7ad7367b27a9353156c984de486d76a8eec1d1a/examples/demo-都市悬疑/"+c.path+"?plain=1#L"+hit.line;
+  const gap=chapters.length-1-last;
+  byId("since").textContent=row.name+"最近一次被提到是在第 "+chapters[last].number+" 章"+(gap?"，已隔 "+gap+" 章。":"，也是示例的最后一章。");
+  if(scroll && matchMedia("(max-width:930px)").matches) byId("result").scrollIntoView({block:"nearest"});
+}
+for(const title of ["角色",...chapters.map(c=>"第"+c.number+"章"),"合计","已隔"]){
+  add(byId("columns"),"th",title).scope="col";
+}
+const choices=[];
+for(const row of rows){
+  const tr=add(byId("rows"),"tr","");
+  add(tr,"th",row.name).scope="row";
+  let last=-1;
+  chapters.forEach((c,i)=>{
+    const td=add(tr,"td","");
+    const h=row.hits[c.number];
+    if(!h){add(td,"span","–","zero c0");return}
+    last=i;
+    const btn=add(td,"button",h.count,"c"+(h.count<3?1:h.count<6?2:h.count<12?3:4));
+    btn.setAttribute("aria-label",row.name+" 第 "+c.number+" 章，提及 "+h.count+" 次");
+    btn.setAttribute("aria-pressed","false");
+    const choose=scroll=>select(btn,row,c,h,last,scroll);
+    btn.onclick=()=>choose(true);
+    choices.push({name:row.name,tr,choose});
+  });
+  add(tr,"td",total(row),"total");
+  add(tr,"td",last<0?"–":(chapters.length-1-last)+" 章","gap");
+}
+function show(prefer="王婶",scroll=false){
+  const term=byId("filter").value.trim();
+  for(const tr of byId("rows").rows) tr.hidden=!tr.cells[0].textContent.includes(term);
+  const visible=choices.filter(item=>!item.tr.hidden);
+  byId("empty").hidden=visible.length>0;
+  byId("result").hidden=visible.length===0;
+  if(!visible.length){shortcuts.forEach(b=>b.setAttribute("aria-pressed","false"));return}
+  const chosenName=term?visible[0].name:prefer;
+  const pick=visible.filter(item=>item.name===chosenName).pop()||visible[0];
+  pick.choose(scroll);
+}
+byId("filter").oninput=()=>show();
+byId("filter").onkeydown=e=>{if(e.key==="Enter")show("王婶",true)};
+byId("reset").onclick=()=>{byId("filter").value="";show();byId("filter").focus()};
+shortcuts.forEach(b=>b.onclick=()=>{byId("filter").value="";show(b.dataset.name,true)});
+show();
+</script>
+</body></html>
